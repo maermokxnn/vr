@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR Окуляри - Майбутнє вже тут</title>
+    <style>
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #6c63ff;
+            --secondary: #4a44c9;
+            --dark: #2a2a4a;
+            --light: #f5f5ff;
+            --accent: #ff6584;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(108, 99, 255, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(108, 99, 255, 0.8); }
+        }
+        
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+        
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3e7ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+            animation: slideIn 1s ease-out;
+        }
+        
+        .hero h1 span {
+            color: var(--primary);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        
+        .about-vr {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .vr-headset {
+            width: 100%;
+            max-width: 400px;
+            animation: pulse 4s infinite;
+        }
+        
+        
+        .features {
+            background: linear-gradient(135deg, var(--dark) 0%, #3a3a6a 100%);
+            color: white;
+        }
+        
+        .features h2 {
+            color: white;
+        }
+        
+        .features h2::after {
+            background: var(--accent);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        
+        .products {
+            background-color: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .product-card {
+            background: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            animation: glow 2s infinite;
+        }
+        
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        
+        
+        .technology {
+            background: linear-gradient(135deg, #e3e7ff 0%, #f5f7ff 100%);
+        }
+        
+        .tech-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .tech-text {
+            flex: 1;
+        }
+        
+        .tech-visual {
+            flex: 1;
+            position: relative;
+            height: 400px;
+        }
+        
+        .tech-circle {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: var(--primary);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        
+        .applications {
+            background-color: white;
+        }
+        
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .app-card {
+            padding: 30px;
+            background: var(--light);
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .app-card:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .app-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        
+        .future {
+            background: linear-gradient(135deg, var(--dark) 0%, #3a3a6a 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .future h2 {
+            color: white;
+        }
+        
+        .future h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+        }
+        
+        .future-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .future-image {
+            margin-top: 50px;
+            animation: float 10s ease-in-out infinite;
+        }
+        
+       
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #b0b0d0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b0d0;
+            font-size: 0.9rem;
+        }
+        
+        
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-image {
+                width: 45%;
+            }
+            
+            .about-content, .tech-content {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                text-align: center;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+            }
+            
+            .hero-image {
+                position: relative;
+                width: 80%;
+                margin: 0 auto;
+                top: 0;
+                transform: none;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">VRTech</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Головна</a></li>
+                    <li><a href="#about">Про VR</a></li>
+                    <li><a href="#features">Функції</a></li>
+                    <li><a href="#products">Продукти</a></li>
+                    <li><a href="#technology">Технології</a></li>
+                    <li><a href="#applications">Застосування</a></li>
+                    <li><a href="#future">Майбутнє</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Віртуальна реальність: <span>Майбутнє вже тут</span></h1>
+                <p>Досліджуйте нові світи, навчайтеся та працюйте в революційних віртуальних середовищах з найсучаснішими VR окулярами.</p>
+                <a href="#products" class="btn">Дізнатися більше</a>
+            </div>
+            <div class="hero-image">
+                <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M250,100 C350,50 450,100 450,200 C450,300 350,350 250,300 C150,350 50,300 50,200 C50,100 150,50 250,100 Z" fill="#6c63ff" opacity="0.8"/>
+                    <ellipse cx="250" cy="200" rx="180" ry="120" fill="#4a44c9"/>
+                    <ellipse cx="200" cy="200" rx="40" ry="60" fill="#2a2a4a"/>
+                    <ellipse cx="300" cy="200" rx="40" ry="60" fill="#2a2a4a"/>
+                    <path d="M150,250 L350,250" stroke="#f5f5ff" stroke-width="10" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="about-vr" id="about">
+        <div class="container">
+            <h2>Що таке віртуальна реальність?</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Віртуальна реальність (VR) - це технологія, яка створює імітацію реального світу або повністю вигаданого середовища за допомогою комп'ютерних технологій. Користувач занурюється в цей штучний світ за допомогою спеціальних пристроїв, таких як VR окуляри, і може взаємодіяти з ним.</p>
+                    <p>Сучасні VR окуляри пропонують високоякісну графіку, точне відстеження рухів і реалістичний звук, що робить досвід занурення максимально правдоподібним. Вони використовують технології, що відстежують рухи голови та тіла, дозволяючи користувачеві вільно переміщатися у віртуальному просторі.</p>
+                    <p>VR технології стрімко розвиваються і вже знайшли застосування в різних сферах: від розваг та ігор до освіти, медицини, архітектури та промислового дизайну. Вони відкривають нові можливості для навчання, тренувань, спілкування та творчості.</p>
+                </div>
+                <div class="about-image">
+                    <svg class="vr-headset" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="50" y="100" width="300" height="150" rx="20" fill="#4a44c9"/>
+                        <ellipse cx="150" cy="175" rx="40" ry="50" fill="#2a2a4a"/>
+                        <ellipse cx="250" cy="175" rx="40" ry="50" fill="#2a2a4a"/>
+                        <path d="M100,100 L100,50 C100,30 120,10 150,10 L250,10 C280,10 300,30 300,50 L300,100" stroke="#6c63ff" stroke-width="15" fill="none"/>
+                        <path d="M50,150 L10,150 C10,120 30,100 60,100 L80,100" stroke="#6c63ff" stroke-width="10" fill="none"/>
+                        <path d="M350,150 L390,150 C390,120 370,100 340,100 L320,100" stroke="#6c63ff" stroke-width="10" fill="none"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Ключові функції VR окулярів</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3>Високоякісні дисплеї</h3>
+                    <p>OLED та LCD дисплеї з високою роздільною здатністю та частотою оновлення забезпечують чітке і плавне зображення без ефекту пікселізації.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Точне відстеження</h3>
+                    <p>Системи відстеження рухів голови, очей та контролерів забезпечують точну взаємодію з віртуальним середовищем.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎧</div>
+                    <h3>Просторовий звук</h3>
+                    <p>Технології 3D-звуку створюють реалістичну акустичну картину, що підсилює ефект занурення.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔋</div>
+                    <h3>Тривалий час роботи</h3>
+                    <p>Потужні акумулятори забезпечують тривалу автономну роботу, дозволяючи насолоджуватися VR досвідом без перерв.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Бездротова робота</h3>
+                    <p>Сучасні моделі підтримують бездротове підключення, що забезпечує повну свободу рухів.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Соціальна взаємодія</h3>
+                    <p>Можливість спілкування та спільного використання віртуального простору з іншими користувачами.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="products" id="products">
+        <div class="container">
+            <h2>Популярні моделі VR окулярів</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="30" y="50" width="140" height="80" rx="10" fill="#6c63ff"/>
+                            <ellipse cx="80" cy="90" rx="25" ry="30" fill="#2a2a4a"/>
+                            <ellipse cx="120" cy="90" rx="25" ry="30" fill="#2a2a4a"/>
+                        </svg>
+                    </div>
+                    <div class="product-content">
+                        <h3>Meta quest 3</h3>
+                        <p>Флагманська модель з роздільною здатністю 4K на око, широким кутом огляду та вбудованим трекінгом очей.</p>
+                        <div class="product-price">$530</div>
+                        <a href="#" class="btn">Детальніше</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg viewBox="0 0 200 150" xmlns="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxATEhMTEBIQEBUTFRMVEhIWGRUWFhcRFRUWFxYVFRUYHyggGholGxUTITEhJSkrLi4uFyAzODMtNygtLisBCgoKDQ0NDg0NDisZFRkrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrK//AABEIAMIBAwMBIgACEQEDEQH/xAAcAAEAAgMBAQEAAAAAAAAAAAAABAUCAwYHAQj/xABAEAACAQIDBQUFBAgGAwEAAAAAAQIDEQQhMQUSQVFhBhMicYEHMpGhsTNCUpIUU2KCg8HR8CRDcnOy4SNEwhf/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAf/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/APcQAAAAAAAAAAAAAA+NgfTVXxEYe8/JcSHidqQWUPE+f3fjx9CqrVm7tu7YEjGVO8fvTgtLRk1/foRZbOms6OKxFOXVqpF/6ozzt5NGMaha0KcIZ1ZJP8N/qgquwm3KtOcaOMUYSnlSrRv3VV8lfOE/2X6N52vI4kr9q4jCVqcqNXxxktFqmtJR4qSeaaIGyKlSFPcrTdVxbUKihU3pU/u94t2ylbW115aBHS06yfQ2FMsTH9r8s/6Eyhj4aSkl1eX1Amg1060Ze7KL8mmbAAAAAAAAAAAAAAAAAAAAAAAAAAAAAETaONVOPOT91fzfQDLGYyNNZ5t6RWrKWriKtaW6s/2Volzk/wCproUZ1pNt/wCub0S/vgTZ46FJbtFJ85PS/PqFbaGzIRzqtPppH/sy2phId03FRju5pqyy5ZFDi6spZybk+v8AJFPtOtJKgk3nKtC13bcT3rpXsndWvydgJ1bGKPu5vg+vQxp70s5tvpw9eZX4SN25Pg3GP7rtJ+bkmvKK5ssqIE2graZdESoMh02SYMCTFm6LI8GboMDdGlF6pPzSZmoW0cl5N2+GhribEwNkas1xUvPJ/Ff0N9PEJ63i+v8AUjIyAmg0Up2y/tG8IAAAAAAAAAAAAAAAAAAAAANeIrKEXJ6L+7HM16kpycpav5Lkix2tX3pKKd1HN9Zf9fzK+wVlOq7KKyiuC+r5s0yM2YtAQoUpRjaUnN6tvnZLJcFle3VkWjQc6m8/dpLdXWcmpT+W58zfi9o0Y1adB1IutWe7SpXvJ5NuTXCKSbbfKyu7J2n6MoRUY8OPFu9231bu/UK57Zi/8NF86dN+rim38WydTI2AjaG5xoylSa5KOdP403Tf7xJgESabJEGRoGzfsgJkGb4s4DtftzFU401h6jpSqOXiSjJqMN3JKSaz3s3Z6ZF12F23VxOHk69nVpT7uUklFTW6pRm4rJPNp2y8N7K9gOqizZFkSrWUYuT0Su/Q5KPtHoLE9xOjOMFPu3X3k1Gd91twt7ieW9frawHeIyRrRoxe0aFK3fVaVJNpJzlGKbeivJ65MCYjbGulZPJvTz5eZpTMcRDei16p8ms0wieDVhau9CMuaTfnx+ZtAAAAAAAAAAAAAAAAA+NlVjsc34YZLi+L/wCjftOq7bq9SqAxPjMjbQw0pPJevBeYVDxFaMIuU5KEYptybSSS1bb0XU807S+0SU26Wz9NHiWsv4cXr/qeXJPUke2bDzVejSdSbpOkpyhpGVTvJK7XGyUbJ6a6nF4aglogJOwa7o4mliZOU5RqwqVJyblKSTW/dvN3jdHv8oJ6eJPRrino0eCU6Z6P2T2gsVg6uBnUdKp3U6dOove7pppNc3C6VuMbdQLTa1CVKffRUpRso14q7e5G7jUjHi43d0s3F8XFJoSTScWpJpNNO6aeaaa1RaYDB1IUacKs1UnBWclvW95uKW827Jbsbt38JUYjZ06bcsPupNtyoyuqbk824SV+7k3m8nFvgm2wJUGfamhBp7RgmlUvQk8t2paKb5Rn7kvRtk2ayA4Ht7j4UnhFJTbqd8o7u7qpUlm21b3kXfstxkalLFOKlHdrRjJSVmpqGa1NHbTsr+n0acYyjCtRc9zf3tycKm7vRbim07wg72ej5lj7PezU8Bh5wq1I1Klar3k3HecY+FRjFSlZyeTbdlr0zDptofZT/wBL+h4ftavR76uu8pXVWtdOcU09+V8rntuNzhJc0z8/9qOxGPntGrGjQq1Y4itKpSqxi3T3asnLxT0ju3ad2rWA/S0Web+0KhvYhb2lnbo3GH1svgeip8NbZfA8n9rONqU8TQlGU405b6qbsYt5RpWfiT030wO/9nspfoNOMnfu5VIJ/sxm91eSTS9DpUcT7IsXOrs2E6jvJ1q6ulupqM7Xt6HaoDbgoNQin1+rN5jDRGQQAAAAAAAAAAAAAAABVbRfiZBsTscvEypwVWcp1r23YzUIJclCLbfXelL4IC5wOCi1vSzvouBYRilkkkuhHwdaG7FbyulppmSbgeZe23ZrdPD4hLKnKVKfRVLODfTehu+c0eXYWdnZn6U2ts6niKNShWjvQqxcZLR2fFPg07NPg0fnntPsCtgqzpVrtO/c1vu1Ic+klxXB9LBWajldGMMXKEoyhJwlFpxksmmuKKyGKnHqY1sfF6qzKPWuzXb6jVSp4txoVdFUeVKp1v8A5cujy5PgdZVppr5rquh+cXilzRY7J7UYrDZUK84R/V5Sp/kldL0SA9ur01mpJ2eqavFrrwK+OyqK+zTpf7U501+WDUX6o4bC+1bEL7WhQq9YudN//S+RNXtWwr+0wla/7Mqcv+W6QdfHCVFpXqvpKNGS+UE/mZJYlf5tB+dKafxVX+Rz+z/aJgq84U4U8YpzyjFQpyz6tTaVubyL6OPnL3aDj/uzhH5U1P6oDa6uI/Bh5/xKkPl3cvqZ08VUj/68nz7udKX/ADlD6Gj/ABD0nh49O7qT+feR+hVUO08Vi/0StFbze7CrC+5KVo5OLzjnJLVgdItqRXvU68f4c5/OkpL5lftXD4DE+HEyotOz3Kj3GpJNKUbuMoys2rq2pZulJcGfFVlbi1/fACRs14alThToOjTpwVoQjKNktefNt36k+lU3naOd/vcLdHx9CFhotvKOfkXGGo2zeoG9IABAAAAAAAAAAAAAAAAFZjV4n6fQrMBH7T/dnf4RLzG4dyzjquHNf1KDZ7e/iE00u8i435OlTvbykmgN1Q1d7KPuykvJtG2qR5sKze06y0m/VRf1RX7Yq/pNOVLERhVg+Dirp8JRazjJc0bZkaoB57tTsPON3h6ikvwy8Mvj7r+RzmL7PYqPvUp+aSa+KPXZor9ow8L6FHks9iVuNOov3X/Q+Q2DWelOo/KLZ7S5PmyIp+Ofn9UmB5dhuxuKn/lTXWVor5l9s32exydeolzjTV3+aWS+DO4RsiiCLsnZGHw6tRpxg2rOWs2usnnbpoWsDXQpuTtFOT5JNv5Fxg9h1Ze9amuub+CAjUjyzt3hXHGVU0095TV/24Jr08TR7zgtm06eaW8/xPX05HO9t+xUMbapCapVox3U2rxnG91GVs1Zt2a56MDxjY+OxUWu6r1opfcVSat+6nmup692DdSspSrVak9zd8Mnk2768Xp8zg63s52lCXhoqdn70alO3pvST+R6d2E2NWw1BrENb83fdT3t2KWSclq/e+IHSRilokvI+gBAAAAAAAAAAAAAAAAAAACBiNlxlLeTcHxtoyeAK6rspP3Zteav9LEKrsqrw3ZeTt9S+AHK1dnVv1cvSz+jI1TA1f1dT8rOzAHDPZ9b9XU/KzTidj4iUWlSnmuVvqd+APPKmHnHKSaa1XJm/A9mq8253hCMrW3r72Ste1unM7p01rZX52MgObodlF9+q30ikvm7ljQ2Dh4/c3+sm38tPkWYAwp04xVopRXJJJfBGYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwqSdna17ZX0vwv0AzB41i+2naOnjoYKVPZjqTas4xrOkrreSlPfTWR61s+tU7qm8R3Uau5F1lBtwU7eLdcs9299QJYK+G28I592sTh3P8CqQ3r+V7lgAAAAAAAAAItXaFKOTmr8ln9DTtTxxdOM5Qb1lG10uWZxuM7FKo/Hjcfb8MJUoL/g2B1O0O0dGlHe993Xh3oQy53qNI5/F+1DA0/ecOtqtKXp4ZMqv/znZid5061d86tas7+ajKK+ROwvZ3BUfscLhqb/ABKnDe/M1f5hXL9s+20sS4VNk7UdCSUYyw0oJQfvOU+9cXn7qtpkdj2A2vVVD/H46GLqy3XlTUO7yzhvRVp5/eyMnJR1dkbKSg83TUlzcL/JrMDrKGIhNXhKMvJm0rdlYSMfGoxjdW8KSuvQsggAAAAAAAAAAAAAAAAAAMakbpq7V01dZPPkzicf2CwVRt1P0pvj/iKy+jO4NNelfNagee1fZns61rYu3L9Iq2+FyDP2Y7PWixS/jTO/nR3r72a4LhbquPEgYjZ1H9XBdUkn8VmFceuweEWksWv40v5ostn7ElR+wxeMh0lPvI/laRaSws19nKUrZ93J7290jJ5qXm2vLUYeqpJNaOzXkwJmD2pi4ZVYRxEfx08p25uHHyR0NCqpRUo6NXXB+qejKzAYdvyLVKwR9AAHxsr8XjeEfiYY7F3yWn1IFwrXWip5NyjycZSjnzyaNFLHypNQxLybtCvpGXJVOEJcL6Po3YlTp8V8CBjcW14FHfnK6jDnzcnwiuLenVtJha1I5FbVu5KK1fyS1bNmzrwjGmvHblkrt3tGP3YrRR4JJGzGUpUqsZyi92UXFvW284u78nFfHoBojhEnza4vUttnYNPN6I0xh4rc811RdYaNooDakAAgAAAAAAAAAAAAAAAAAAAAAiYqFnfnr5lfiy5nBNWZVY3CS5oCvpTSkm3ZLOT5RWbfwua9kYa+clu3u93irtu3pe3ob50d1Z58/TM+bNpzzT+7J2besHmvhdr90KvcLyJBGoOzJIQNGNnaL65G8j46F4+QFM0fLG2SNU5cgrGpUt58iOoNyyV5SSV0s7JtpX1srv4knD4Sc34Vlxk9C5weCjT0zfGX96Aatm7PUFeWcvoTrH0BGFSlGWqTM0AAAAAAAAAAAAAAAAAAAAAAAAAAMKsLqxmAKbF0iLh6ln9S8xNDeXUpcTRcXoFWVORORUYGpfw8eHkW6CPoAAjVMFB815HyGAprhveefyJQA+JH0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAasRBNZpMADDCU4pZJL0JAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//Z">
+                            <rect x="40" y="40" width="120" height="70" rx="15" fill="#4a44c9"/>
+                            <ellipse cx="85" cy="75" rx="20" ry="25" fill="#2a2a4a"/>
+                            <ellipse cx="115" cy="75" rx="20" ry="25" fill="#2a2a4a"/>
+                        </svg>
+                    </div>
+                    <div class="product-content">
+                        <h3>Pico 4 Ultra</h3>
+                        <p>найращі віар для ігор і стрімерів</p>
+                        <div class="product-price">$700</div>
+                        <a href="#" class="btn">Детальніше</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg viewBox="0 0 200 150" xmlns="data:image/jpeg;base64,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">
+                            <rect x="50" y="60" width="100" height="50" rx="10" fill="#2a2a4a"/>
+                            <ellipse cx="85" cy="85" rx="15" ry="20" fill="#4a44c9"/>
+                            <ellipse cx="115" cy="85" rx="15" ry="20" fill="#4a44c9"/>
+                        </svg>
+                    </div>
+                    <div class="product-content">
+                        <h3>apple vision pro</h3>
+                        <p>Дуже дорогий він не для ігор а для автономності</p>
+                        <div class="product-price">$5000</div>
+                        <a href="#" class="btn">Детальніше</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="technology" id="technology">
+        <div class="container">
+            <h2>Технології VR</h2>
+            <div class="tech-content">
+                <div class="tech-text">
+                    <p>Сучасні VR окуляри використовують передові технології для створення реалістичного досвіду занурення. Вони поєднують в собі оптичні системи, датчики руху, системи трекінгу та потужні графічні процесори.</p>
+                    <p>Оптичні системи забезпечують широке поле зору та фокусування зображення, що дозволяє створювати ефект присутності. Системи відстеження рухів використовують комбінацію гіроскопів, акселерометрів, магнітометрів та зовнішніх камер для точного визначення положення користувача у просторі.</p>
+                    <p>Технологія трекінгу очей дозволяє системі розуміти, куди дивиться користувач, що дозволяє оптимізувати рендеринг зображення та реалізувати нові способи взаємодії. Технологія haptic feedback забезпечує тактильний зворотний зв'язок, що робить досвід ще більш реалістичним.</p>
+                </div>
+                <div class="tech-visual">
+                    <div class="tech-circle">
+                        VR ТЕХНОЛОГІЇ
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="applications" id="applications">
+        <div class="container">
+            <h2>Сфери застосування VR</h2>
+            <div class="app-grid">
+                <div class="app-card">
+                    <div class="app-icon">🎮</div>
+                    <h3>Ігри та розваги</h3>
+                    <p>Повне занурення у ігрові світи, віртуальні концерти та кінотеатри.</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🎓</div>
+                    <h3>Освіта</h3>
+                    <p>Інтерактивне навчання, віртуальні екскурсії та симуляції.</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🏥</div>
+                    <h3>Медицина</h3>
+                    <p>Тренування хірургів, лікування фобій та реабілітація.</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🏢</div>
+                    <h3>Архітектура</h3>
+                    <p>Віртуальні тури по будівлях, що ще не побудовані.</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🛒</div>
+                    <h3>Роздрібна торгівля</h3>
+                    <p>Віртуальні примірні, онлайн-шопінг з ефектом присутності.</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">💼</div>
+                    <h3>Бізнес</h3>
+                    <p>Віртуальні конференції, спільна робота над проектами.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="future" id="future">
+        <div class="container">
+            <h2>Майбутнє VR технологій</h2>
+            <div class="future-content">
+                <p>Майбутнє віртуальної реальності пов'язане з подальшим покращенням якості зображення, зменшенням ваги та розмірів пристроїв, а також розвитком технологій, що дозволяють ще глибше занурення у віртуальний світ.</p>
+                <p>Очікується поява повністю бездротових рішень з тривалим часом автономної роботи, а також інтеграція з технологіями штучного інтелекту для створення більш розумних та адаптивних віртуальних середовищ.</p>
+                <p>У майбутньому VR технології можуть стати невід'ємною частиною повсякденного життя, використовуючись для роботи, спілкування, навчання та розваг. Вони можуть кардинально змінити способи взаємодії між людьми та з цифровим світом.</p>
+            </div>
+            <div class="future-image">
+                <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50,150 C100,50 300,50 350,150" stroke="#6c63ff" stroke-width="8" fill="none" stroke-dasharray="10,5"/>
+                    <circle cx="100" cy="100" r="30" fill="#ff6584" opacity="0.7"/>
+                    <circle cx="200" cy="80" r="25" fill="#6c63ff" opacity="0.7"/>
+                    <circle cx="300" cy="110" r="35" fill="#4a44c9" opacity="0.7"/>
+                </svg>
+            </div>
+        </div>
+<!-- Розділ Контакти --> <section id="contacts" class="contacts-section"> <h2>Зв’язатися зі мною</h2> <p>Маєш питання? Напиши мені прямо тут 👇</p> <form action="https://formspree.io/f/xkgqawra" method="POST" class="contact-form"> <label>Ваше ім’я:</label> <input type="text" name="name" placeholder="Введіть ваше ім’я" required> <label>Ваша електронна пошта:</label> <input type="email" name="email" placeholder="Введіть email" required> <label>Ваше повідомлення:</label> <textarea name="message" rows="5" placeholder="Напишіть ваше повідомлення..." required></textarea> <button type="submit">Відправити</button> </form> </section>
+    </svg>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>VRTech</h3>
+                    <p>Лідер у сфері віртуальної реальності. Ми створюємо майбутнє вже сьогодні.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Продукти</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">VR окуляри</a></li>
+                        <li><a href="#">Аксесуари</a></li>
+                        <li><a href="#">ПЗ та додатки</a></li>
+                        <li><a href="#">Ігри</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Підтримка</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Довідковий центр</a></li>
+                        <li><a href="#">Форум</a></li>
+                        <li><a href="#">Контакти</a></li>
+                        <li><a href="#">Гарантія</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Компанія</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Про нас</a></li>
+                        <li><a href="#">Кар'єра</a></li>
+                        <li><a href="#">Новини</a></li>
+                        <li><a href="#">Партнери</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 VRTech. Усі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+                        document.querySelectorAll('.app-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+           
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(255, 255, 255, 0.98)';
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+                }
+            });
+            
+            
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+           
+            function addRandomAnimations() {
+                const elements = document.querySelectorAll('.feature-card, .product-card, .app-card');
+                elements.forEach(el => {
+                    const randomDelay = Math.random() * 0.5;
+                    el.style.animationDelay = `${randomDelay}s`;
+                });
+            }
+            
+            addRandomAnimations();
+        });
+    </script>
+</body>
+</html>
